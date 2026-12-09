@@ -105,7 +105,7 @@ const About = () => (
               {COMPANY_NAME} is run from {ADDRESS_SHORT}, surrounded by the
               farmland it buys from — which is the whole reason the business works
               where it is. The produce is grown within reach of the factory, so it
-              is dried while it is still at its peak rather than after a journey.
+              is dehydrated while it is still at its peak rather than after a journey.
             </p>
           </Reveal>
 

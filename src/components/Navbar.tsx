@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
   { label: "Our Story", href: "/about" },
   { label: "The Sun", href: "/solar-advantage" },
-  { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -56,7 +56,7 @@ const Navbar = () => {
             alt=""
             width={56}
             height={56}
-            className="h-12 w-12 rounded-full object-contain md:h-14 md:w-14"
+            className="h-12 w-12 rounded-full object-contain brightness-100 contrast-150 md:h-14 md:w-14"
           />
           <span className="flex flex-col gap-0.5 leading-none">
             {/* 0.18em tracking made this read as six separate letters rather than

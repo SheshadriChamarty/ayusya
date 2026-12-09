@@ -55,7 +55,7 @@ const Farm = () => {
         <p className="paragraph mt-7 max-w-xl">
           Gudivada sits in Krishna district, surrounded by farmland. The produce
           we dry is grown within reach of the factory — which means it arrives
-          hours after it is cut, not days, and it is dried while it is still at
+          hours after it is cut, not days, and it is dehydrated while it is still at
           its peak.
         </p>
       </Reveal>

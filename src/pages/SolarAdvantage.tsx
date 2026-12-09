@@ -22,7 +22,7 @@ const STAGES = [
   {
     step: "01",
     title: "Received and sorted",
-    body: "Produce arrives from farms around Gudivada within hours of being cut, then is washed and sorted by hand. Anything past its best is rejected here rather than dried.",
+    body: "Produce arrives from farms around Gudivada within hours of being cut, then is washed and sorted by hand. Anything past its best is rejected here rather than dehydrated.",
   },
   {
     step: "02",
@@ -36,7 +36,7 @@ const STAGES = [
   },
   {
     step: "04",
-    title: "Dried low and slow, and watched",
+    title: "Dehydrated low and slow, and watched",
     body: "Hours at a controlled low temperature rather than minutes at a high one. The eco-hybrid backup only engages when daylight is insufficient, so a cloudy afternoon does not spoil a batch.",
   },
   {
@@ -185,7 +185,7 @@ const SolarAdvantage = () => (
 
           <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
             {[
-              { label: "Solar Dried", value: "100%" },
+              { label: "Solar Dehydrated", value: "100%" },
               { label: "No Additives", value: "0" },
               { label: "Made in Gudivada" },
               { label: "FSSAI Certified" },

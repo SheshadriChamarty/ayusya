@@ -100,7 +100,7 @@ const ContactSection = () => (
           <Reveal delay={0.22}>
             <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-2 lg:gap-8">
               {[
-                { label: "Solar Dried", value: "100%" },
+                { label: "Solar Dehydrated", value: "100%" },
                 { label: "No Additives", value: "0" },
                 { label: "Made in Gudivada" },
                 { label: "FSSAI Certified" },
@@ -176,7 +176,7 @@ const ContactSection = () => (
 
           <div className="rounded-3xl border border-dashed border-caramel/60 bg-cream-50 p-6 text-center">
             <p className="text-sm leading-relaxed text-umber-light">
-              Want the whole range on paper? The catalogue has every product, with
+              Want every product on paper? The catalogue has the full list, with
               benefits and usage.
             </p>
             <CatalogueLink variant="quiet" label="Open the catalogue" className="mt-4" />

@@ -20,11 +20,11 @@ import { useStoryScroll, STORY_OFFSETS } from "@/hooks/useStoryScroll";
 
 /* Six SKUs whose glyphs read clearly at small size and differ from each other. */
 const FADING = [
-  "Tomato Powder",
+  "Carrot Powder",
   "Spinach Powder",
   "Banana Powder",
   "Green Chilli Powder",
-  "Pumpkin Powder",
+  "Beetroot Powder",
   "Mango Powder",
 ];
 
@@ -42,9 +42,7 @@ const Loss = () => {
 
       <Reveal delay={0.1}>
         <p className="paragraph mt-7 max-w-xl">
-          A tomato is at its best for about a day. A bunch of spinach, less. Fruit
-          picked at perfect ripeness starts losing the very thing it was picked for
-          almost immediately — and most of it never reaches a plate at all.
+          A tomato stays fresh for only about a day. Spinach lasts even less. Fruits picked when they are fully ripe start losing their freshness and quality very quickly — and most of it never reaches a plate at all.
         </p>
       </Reveal>
 
@@ -78,7 +76,7 @@ const Loss = () => {
       </Reveal>
 
       <Reveal delay={0.24}>
-        <ChapterCTA lead="whatsapp" whatsappLabel="Talk to us" productsLabel="Skip to the range" />
+        <ChapterCTA lead="whatsapp" whatsappLabel="Talk to us" productsLabel="Jump to products" />
       </Reveal>
     </Chapter>
   );

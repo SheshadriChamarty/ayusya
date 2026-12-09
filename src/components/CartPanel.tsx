@@ -69,7 +69,7 @@ const CartPanel = () => {
             </p>
             <SheetClose asChild>
               <Link to="/products" className="ayusya-btn mt-6 px-6 py-3 text-sm">
-                Browse the products
+                See all products
               </Link>
             </SheetClose>
           </div>

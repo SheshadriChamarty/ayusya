@@ -20,15 +20,26 @@ interface BronzeBadgeProps {
 const BronzeBadge = ({ label, value, className }: BronzeBadgeProps) => {
   const pathId = `seal-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
-  /* The FSSAI mark is the official certificate artwork, not a drawn seal.
-     The file is a tall transparent PNG; object-cover in the square slot
-     crops the empty margin and keeps the wreath and ribbon in frame. */
+  /* Official / stamp artwork uses the real mark instead of a drawn seal. */
   if (label === "FSSAI Certified") {
     return (
       <img
         src="/assets/fssai-logo.png"
         alt="FSSAI Certified"
         className={cn("h-full w-full object-cover object-center", className)}
+      />
+    );
+  }
+
+  if (label === "Made in Gudivada") {
+    return (
+      <img
+        src="/assets/made-in-gudivada.png"
+        alt="Made in Gudivada"
+        className={cn(
+          "h-full w-full origin-center object-contain object-center rotate-[10deg]",
+          className
+        )}
       />
     );
   }

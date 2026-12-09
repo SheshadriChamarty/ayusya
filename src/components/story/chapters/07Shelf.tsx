@@ -3,7 +3,12 @@ import Chapter from "../Chapter";
 import Reveal from "../Reveal";
 import IngredientGlyph from "@/components/illustrations/IngredientGlyph";
 import { productData } from "@/data/productData";
-import { skuStyle, FAMILY_LABELS, ProductFamily } from "@/lib/skuAccents";
+import {
+  skuStyle,
+  shortProductName,
+  FAMILY_LABELS,
+  ProductFamily,
+} from "@/lib/skuAccents";
 import { whatsappUrl } from "@/lib/contact";
 import CatalogueLink from "@/components/CatalogueLink";
 import { MessageCircle, ArrowRight } from "lucide-react";
@@ -40,22 +45,34 @@ interface Group {
 
 const GROUPS: Group[] = [
   {
-    family: ["leafy", "root"],
-    name: "Daily superfood powders",
+    family: ["superfood"],
+    name: "Super foods",
     narration:
       "Concentrated nutrition that goes into what you already cook — smoothies, batters, soups, or as natural colour.",
   },
   {
-    family: ["vegetable", "spice"],
-    name: "Everyday vegetables & spices",
+    family: ["riceMix"],
+    name: "Everyday instant rice mixes",
     narration:
-      "The prep, already done. Concentrated flavour and nutrients without the chopping, and without losing freshness.",
+      "Podi-style mixes for hot rice — open the pouch, spoon over, and lunch is ready.",
   },
   {
-    family: ["fruit"],
-    name: "Dehydrated fruit powders",
+    family: ["wellnessTea"],
+    name: "Wellness tea bags",
     narration:
-      "For snacking, breakfast bowls, and natural sweetness — the season kept available out of season.",
+      "Blended teas for the morning cup or evening wind-down — one spoon into hot water.",
+  },
+  {
+    family: ["spice"],
+    name: "Spices & aromatics",
+    narration:
+      "The prep, already done. Concentrated flavour without the chopping, and without losing freshness.",
+  },
+  {
+    family: ["other"],
+    name: "Other dehydrated",
+    narration:
+      "Fruit powders and dried leaves — sealed and ready for the kitchen.",
   },
 ];
 
@@ -81,13 +98,15 @@ const TASTER = (() => {
 const Shelf = () => (
   <Chapter id="shelf" numeral="VII" eyebrow="The Shelf" tone="bg-cream-100">
     <Reveal>
-      <h2 className="heading-lg max-w-2xl">Twenty-one of them, so far.</h2>
+      <h2 className="heading-lg max-w-2xl">
+        {productData.length} of them, so far.
+      </h2>
     </Reveal>
 
     <Reveal delay={0.1}>
       <p className="paragraph mt-7 max-w-xl">
-        Every one is the same process and the same promise — one ingredient, solar
-        dried, sealed, nothing added. Pick the ones that fit how you actually cook.
+        Every one is the same process and the same promise — solar dehydrated,
+        sealed, nothing unnecessary added. Pick the ones that fit how you actually cook.
       </p>
     </Reveal>
 
@@ -103,7 +122,7 @@ const Shelf = () => (
               className="mx-auto h-12 w-12 md:h-14 md:w-14"
             />
             <span className="mt-2.5 block font-display text-xs font-semibold leading-tight text-primary md:text-sm">
-              {product.name.replace(" Powder", "")}
+              {shortProductName(product.name)}
             </span>
           </li>
         ))}
@@ -146,7 +165,7 @@ const Shelf = () => (
       <div className="img-wrapper mt-14 border border-caramel/40 shadow-warm">
         <img
           src="/assets/showcase-1024.jpg"
-          alt="A selection of Ayusya dried fruit and vegetable powders"
+          alt="A selection of Ayusya dehydrated fruit and vegetable powders"
           width={1024}
           height={367}
           loading="lazy"
@@ -168,7 +187,7 @@ const Shelf = () => (
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link to="/products" className="ayusya-btn">
-            Browse all 21 products
+            Browse all {productData.length} products
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <a

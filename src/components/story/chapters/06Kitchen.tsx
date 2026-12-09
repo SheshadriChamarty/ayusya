@@ -20,12 +20,12 @@ const MOMENTS = [
   {
     when: "6:40 am",
     title: "Before anyone else is up",
-    what: "One teaspoon of Moringa Powder into warm water, and it is done before the kettle has finished. No leaves to pick over, no stems to throw away, no bunch you bought on Sunday that has gone soft by Wednesday.",
+    what: "One teaspoon of ABC Powder into warm water, and it is done before the blades has finished. No amla to stone, no beetroot to peel, no carrot to chop — and no three separate bags you bought on Sunday that have gone soft by Wednesday.",
   },
   {
     when: "1:15 pm",
     title: "Lunch, with twenty minutes to make it",
-    what: "Two teaspoons of Tomato Powder and one of Onion Powder straight into hot oil. The base of the curry is built in under a minute — the same base, at the same strength, every single time.",
+    what: "A spoon of Rice Mix over hot rice, and lunch is done. No roasting, no grinding, no jar you run out of mid-week. Same taste, everyday.",
   },
   {
     when: "8:50 pm",

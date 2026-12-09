@@ -36,7 +36,7 @@ interface ChapterCTAProps {
  */
 const ChapterCTA = ({
   lead = "products",
-  productsLabel = "Browse the range",
+  productsLabel = "See all products",
   productsTo = "/products",
   whatsappLabel = "Ask us on WhatsApp",
   onDark = false,

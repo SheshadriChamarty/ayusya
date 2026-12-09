@@ -70,10 +70,9 @@ const CTARail = () => {
             className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 font-display text-sm font-semibold text-bronze transition-colors hover:bg-cream-200 md:flex-none md:px-5"
           >
             <ShoppingBasket size={17} className="shrink-0" aria-hidden="true" />
-            {/* "Browse the range" wraps to two lines below ~400px and makes the
-                two buttons different heights, so the phone gets the short form. */}
+            {/* Short label on small screens so the pill stays one line. */}
             <span className="sm:hidden">Products</span>
-            <span className="hidden sm:inline">Browse the range</span>
+            <span className="hidden sm:inline">See all products</span>
           </Link>
         )}
 

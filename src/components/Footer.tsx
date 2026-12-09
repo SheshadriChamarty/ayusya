@@ -13,9 +13,9 @@ import {
 
 const exploreLinks = [
   { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
   { label: "Our Story", href: "/about" },
   { label: "The Sun", href: "/solar-advantage" },
-  { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];
 

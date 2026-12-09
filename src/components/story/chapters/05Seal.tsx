@@ -21,7 +21,7 @@ import { FSSAI_LICENSE } from "@/lib/contact";
  */
 
 const BADGES = [
-  { label: "Solar Dried", value: "100%" },
+  { label: "Solar Dehydrated", value: "100%" },
   { label: "No Additives", value: "0" },
   { label: "Made in Gudivada" },
   { label: "FSSAI Certified" },

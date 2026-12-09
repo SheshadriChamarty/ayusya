@@ -8,7 +8,12 @@ import Reveal from "@/components/story/Reveal";
 import ChapterCTA from "@/components/story/ChapterCTA";
 import LeafMotif from "@/components/illustrations/LeafMotif";
 import { Product, productData } from "@/data/productData";
-import { FAMILY_LABELS, ProductFamily, skuStyle } from "@/lib/skuAccents";
+import {
+  FAMILY_LABELS,
+  ProductFamily,
+  shortProductName,
+  skuStyle,
+} from "@/lib/skuAccents";
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,7 +43,7 @@ import { cn } from "@/lib/utils";
  * because they were broken — they worked. They came off because publishing them
  * as browsable navigation amounts to telling a visitor which powder to take for
  * a health condition, and Ayusya is a food business, not a clinical one. A
- * filter rail is an implicit recommendation; a dried vegetable is not a remedy.
+ * filter rail is an implicit recommendation; a dehydrated vegetable is not a remedy.
  *
  * `categories[]` is still matched by the free-text search below. Someone who
  * types "digestion" volunteered the word and should find something; the
@@ -72,11 +77,10 @@ const SORT_LABELS: Record<SortOption, string> = {
  */
 const FAMILIES = FAMILY_LABELS.map(({ value, label }) => {
   const members = productData
-    /* Short names: every SKU is "<Ingredient> Powder", so the suffix repeated 21
-       times is noise here. Sliced off rather than stored separately — one source
-       of truth for the name, in productData. */
+    /* Short names for the filter chip list — suffix stripped so each family
+       reads as ingredients, not product-type labels. */
     .filter((p) => skuStyle(p.name).family === value)
-    .map((p) => p.name.replace(/ Powder$/, ""))
+    .map((p) => shortProductName(p.name))
     .sort((a, b) => a.localeCompare(b));
 
   return { value, label, count: members.length, members };
@@ -129,6 +133,19 @@ const Products = () => {
     }
   }, [query, family, sort]);
 
+  /* When browsing the full list, products sit under category headers so the
+     page reads as a catalogue, not one flat grid. A single active family filter
+     still renders one section — the divider names what you are looking at. */
+  const grouped = useMemo(
+    () =>
+      FAMILY_LABELS.map(({ value, label }) => ({
+        value,
+        label,
+        products: filtered.filter((p) => skuStyle(p.name).family === value),
+      })).filter((section) => section.products.length > 0),
+    [filtered]
+  );
+
   const activeCount = [family, query.trim() || null].filter(Boolean).length;
 
   const clearAll = () => {
@@ -165,12 +182,14 @@ const Products = () => {
           <div className="container relative z-10 mx-auto px-5 py-16 md:px-8 md:py-20">
             <Reveal>
               <p className="eyebrow mb-4">The Shelf</p>
-              <h1 className="heading-xl max-w-3xl">Twenty-one harvests, kept.</h1>
+              <h1 className="heading-xl max-w-3xl">
+                Thirty harvests, kept.
+              </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
               <p className="paragraph mt-7 max-w-2xl">
-                Every one of these was grown near Gudivada, dried by the sun the
+                Every one of these was grown near Gudivada, dehydrated by the sun the
                 same week it was cut, and sealed the same day it was milled. Pick
                 what your kitchen actually runs out of.
               </p>
@@ -340,9 +359,31 @@ const Products = () => {
               </div>
 
               {filtered.length > 0 ? (
-                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                  {filtered.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                <div className="space-y-14">
+                  {grouped.map((section) => (
+                    <section key={section.value} aria-labelledby={`cat-${section.value}`}>
+                      <div className="mb-7 flex items-center gap-4">
+                        <div
+                          aria-hidden="true"
+                          className="h-px min-w-[2rem] flex-1 bg-gradient-to-r from-transparent via-caramel to-bronze-metallic"
+                        />
+                        <h2
+                          id={`cat-${section.value}`}
+                          className="shrink-0 font-wordmark text-2xl font-bold tracking-[0.08em] text-bronze md:text-3xl"
+                        >
+                          {section.label}
+                        </h2>
+                        <div
+                          aria-hidden="true"
+                          className="h-px min-w-[2rem] flex-1 bg-gradient-to-r from-bronze-metallic via-caramel to-transparent"
+                        />
+                      </div>
+                      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                        {section.products.map((product) => (
+                          <ProductCard key={product.id} product={product} />
+                        ))}
+                      </div>
+                    </section>
                   ))}
                 </div>
               ) : (

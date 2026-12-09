@@ -4,7 +4,7 @@ interface SolarTunnelProps {
   className?: string;
   animate?: boolean;
   /**
-   * 0 = fresh slices, 1 = fully dried.
+   * 0 = fresh slices, 1 = fully dehydrated.
    * Chapter ④ scrubs this with scroll so the drying visibly happens.
    */
   dryness?: number;
@@ -22,7 +22,7 @@ const TRAYS = [
  * the whole "powered by the sun" claim.
  *
  * `dryness` interpolates slice radius and fill opacity: fresh slices are wide
- * and pale, dried ones are smaller and deeper. Driving both from one number
+ * and pale, dehydrated ones are smaller and deeper. Driving both from one number
  * means the scroll-linked version in chapter ④ is a single motion value rather
  * than a keyframe timeline to keep in sync.
  */

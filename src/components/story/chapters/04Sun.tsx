@@ -94,7 +94,7 @@ const SunChapter = () => {
                   legible — the reader can see that moving is what dries it. */}
               <div className="flex items-center gap-3">
                 <span className="text-xs font-semibold text-umber-light">
-                  {dryness < 0.34 ? "Fresh" : dryness < 0.72 ? "Drying" : "Dried"}
+                  {dryness < 0.34 ? "Fresh" : dryness < 0.72 ? "Drying" : "Dehydrated"}
                 </span>
                 <div className="h-1.5 w-24 overflow-hidden rounded-full bg-caramel/30 md:w-32">
                   <div
