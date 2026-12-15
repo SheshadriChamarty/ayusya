@@ -173,12 +173,9 @@ const Products = () => {
       <Navbar />
 
       <main className="flex-grow bg-background">
-        {/* ── The shelf header ── */}
-        <section className="relative overflow-x-clip bg-cream-100">
-          <div className="pointer-events-none absolute -right-8 -top-10 h-56 w-40 text-sku-moringa/15 md:h-72 md:w-52">
-            <LeafMotif animate />
-          </div>  
-        </section>
+        {/* Products lead the page, so the page title is for screen readers and
+            search engines only. The shelf story closes the page instead. */}
+        <h1 className="sr-only">Shop Ayusya products</h1>
 
         {/* ── Filters + grid ── */}
         <div className="container mx-auto px-5 py-12 md:px-8 md:py-16">
@@ -400,28 +397,35 @@ const Products = () => {
           </div>
         </div>
 
-        <div className="container relative z-10 mx-auto px-5 py-16 md:px-8 md:py-20">
-          <Reveal>
-            <p className="eyebrow mb-4">The Shelf</p>
-            <h1 className="heading-xl max-w-3xl">
-              Thirty harvests, kept.
-            </h1>
-          </Reveal>
+        {/* ── The shelf story, closing the page ── */}
+        <section className="relative overflow-hidden bg-cream-100">
+          <div className="pointer-events-none absolute -right-8 -top-10 h-56 w-40 text-sku-moringa/15 md:h-72 md:w-52">
+            <LeafMotif animate />
+          </div>
 
-          <Reveal delay={0.1}>
-            <p className="paragraph mt-7 max-w-2xl">
-              Every one of these was grown near Gudivada, dehydrated by the sun the
-              same week it was cut, and sealed the same day it was milled. Pick
-              what your kitchen actually runs out of.
-            </p>
-          </Reveal>
+          <div className="container relative z-10 mx-auto px-5 py-16 md:px-8 md:py-20">
+            <Reveal>
+              <p className="eyebrow mb-4">The Shelf</p>
+              <h2 className="heading-xl max-w-3xl">
+                Thirty harvests, kept.
+              </h2>
+            </Reveal>
 
-          <Reveal delay={0.16}>
-            <div className="mt-8">
-              <CatalogueLink variant="quiet" label="Browse the full catalogue (PDF)" />
-            </div>
-          </Reveal>
-        </div>  
+            <Reveal delay={0.1}>
+              <p className="paragraph mt-7 max-w-2xl">
+                Every one of these was grown near Gudivada, dehydrated by the sun the
+                same week it was cut, and sealed the same day it was milled. Pick
+                what your kitchen actually runs out of.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.16}>
+              <div className="mt-8">
+                <CatalogueLink variant="quiet" label="Browse the full catalogue (PDF)" />
+              </div>
+            </Reveal>
+          </div>
+        </section>
       </main>
 
       <Footer />
