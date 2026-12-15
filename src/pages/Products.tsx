@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDownAZ, ArrowUpAZ, Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
@@ -7,7 +7,7 @@ import CatalogueLink from "@/components/CatalogueLink";
 import Reveal from "@/components/story/Reveal";
 import ChapterCTA from "@/components/story/ChapterCTA";
 import LeafMotif from "@/components/illustrations/LeafMotif";
-import { Product, productData } from "@/data/productData";
+import { productData } from "@/data/productData";
 import {
   FAMILY_LABELS,
   ProductFamily,
@@ -24,18 +24,14 @@ import { cn } from "@/lib/utils";
  * products from a real buyer, and all three came from guessing at the data
  * rather than reading it:
  *
- *   1. Category matched substrings against `product.name`, with "fruit based"
- *      hardcoded to `name.includes('banana')`. Mango, Apple, Papaya, Lemon,
- *      Pineapple and Jackfruit were all unreachable — six of 21 products.
- *      Now it matches the explicit `family` field in skuAccents.ts.
- *   2. "Most Popular" and "Newest First" both silently fell through to
- *      `b.id - a.id`, ignoring the `isPopular`/`isNew` flags that exist in the
- *      data. Now they honour the flags.
+ * Category matched substrings against `product.name`, with "fruit based"
+ * hardcoded to `name.includes('banana')`. Mango, Apple, Papaya, Lemon,
+ * Pineapple and Jackfruit were all unreachable — six of 21 products.
+ * Now it matches the explicit `family` field in skuAccents.ts.
  *
  * Every option offered is *derived from the catalogue*, not hardcoded. That is
- * the structural fix behind both: a filter list that cannot be typed by hand
- * cannot go stale when a product is added, and cannot offer a choice that
- * matches nothing.
+ * the structural fix: a filter list that cannot be typed by hand cannot go
+ * stale when a product is added, and cannot offer a choice that matches nothing.
  *
  * ── Why Category is the only filter ─────────────────────────────────────────
  * There were two more: "Use case" (Digestion, Immunity, Bone Health…) and
@@ -52,15 +48,6 @@ import { cn } from "@/lib/utils";
  * deleting them across 21 products is unrelated risk.
  * ────────────────────────────────────────────────────────────────────────────
  */
-
-type SortOption = "az" | "za" | "popular" | "newest";
-
-const SORT_LABELS: Record<SortOption, string> = {
-  az: "A – Z",
-  za: "Z – A",
-  popular: "Most popular",
-  newest: "Newest first",
-};
 
 /**
  * Categories, with the products in each one named.
@@ -89,7 +76,6 @@ const FAMILIES = FAMILY_LABELS.map(({ value, label }) => {
 const Products = () => {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState<ProductFamily | null>(null);
-  const [sort, setSort] = useState<SortOption>("az");
   const [showFilters, setShowFilters] = useState(false);
 
   /* Derived with useMemo rather than held in state and synced by an effect. The
@@ -113,25 +99,9 @@ const Products = () => {
 
     // Sorted on the filter output, never on productData itself — sort() mutates
     // in place, and sorting the imported module array would silently reorder the
-    // catalogue for every other page that reads it.
-    const byName = (a: Product, b: Product) => a.name.localeCompare(b.name);
-    const flagged = (p: Product, flag: "isPopular" | "isNew") => (p[flag] ? 0 : 1);
-
-    switch (sort) {
-      case "za":
-        return result.sort((a, b) => byName(b, a));
-      case "popular":
-        return result.sort(
-          (a, b) => flagged(a, "isPopular") - flagged(b, "isPopular") || byName(a, b)
-        );
-      case "newest":
-        return result.sort(
-          (a, b) => flagged(a, "isNew") - flagged(b, "isNew") || b.id - a.id
-        );
-      default:
-        return result.sort(byName);
-    }
-  }, [query, family, sort]);
+    // catalogue for every other page that reads it. Default order is A–Z.
+    return result.sort((a, b) => a.name.localeCompare(b.name));
+  }, [query, family]);
 
   /* When browsing the full list, products sit under category headers so the
      page reads as a catalogue, not one flat grid. A single active family filter
@@ -151,17 +121,19 @@ const Products = () => {
   const clearAll = () => {
     setQuery("");
     setFamily(null);
-    setSort("az");
   };
 
   /**
    * One category row. A rounded rectangle rather than the pill this used to be:
    * a two-line block with a count needs corners, and a fully-rounded 60px-tall
    * capsule reads as a button that has swallowed a paragraph.
+   *
+   * flex-1 (not a fixed px height) so every row shares the panel evenly and the
+   * whole filter card stays inside one viewport on short / zoomed laptops.
    */
   const pill = (selected: boolean) =>
     cn(
-      "block w-full rounded-2xl border px-3 py-2.5 text-left text-sm transition-colors",
+      "box-border flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden rounded-2xl border px-3 py-1.5 text-left text-sm leading-snug transition-colors",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       selected
         ? "border-primary bg-primary text-primary-foreground"
@@ -178,23 +150,26 @@ const Products = () => {
         <h1 className="sr-only">Shop Ayusya products</h1>
 
         {/* ── Filters + grid ── */}
-        <div className="container mx-auto px-5 py-12 md:px-8 md:py-16">
+        <div className="container mx-auto px-5 pb-12 pt-4 md:px-8 md:pb-16 md:pt-6">
           <div className="flex flex-col gap-8 md:flex-row md:gap-10">
             {/* The filter rail. Collapsed behind a toggle under md, always shown
                 above it — one markup tree either way, so filter state survives
-                the breakpoint instead of being reset by a remount. */}
+                the breakpoint instead of being reset by a remount.
+                Desktop height is locked to the remaining viewport under the sticky
+                header offset so the whole card fits on one screen — no page overflow
+                from the rail, no inner scrollbar. Category rows flex-share the space. */}
             <aside
               className={cn(
-                "md:sticky md:top-24 md:h-fit md:w-64 md:shrink-0 md:!block",
+                "md:sticky md:top-24 md:h-[calc(100svh-7.5rem)] md:w-64 md:shrink-0 md:self-start md:!block",
                 showFilters ? "block" : "hidden"
               )}
             >
-              <div className="space-y-7 rounded-3xl border border-caramel/40 bg-cream-50 px-3 py-5 shadow-warm md:px-4 md:py-6">
-                <div>
+              <div className="flex h-full flex-col gap-3 overflow-hidden rounded-3xl border border-caramel/40 bg-cream-50 px-3 py-3 shadow-warm md:px-4 md:py-3">
+                <div className="shrink-0">
                   <label htmlFor="product-search" className="eyebrow">
                     Search
                   </label>
-                  <div className="relative mt-3">
+                  <div className="relative mt-1.5">
                     <Search
                       size={16}
                       aria-hidden="true"
@@ -206,7 +181,7 @@ const Products = () => {
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Moringa, digestion, dal…"
-                      className="w-full rounded-full border border-caramel/60 bg-background py-2.5 pl-10 pr-4 text-sm text-umber placeholder:text-umber-light/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="box-border w-full rounded-full border border-caramel/60 bg-background py-2 pl-10 pr-4 text-sm leading-normal text-umber placeholder:text-umber-light/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     />
                   </div>
                 </div>
@@ -214,10 +189,31 @@ const Products = () => {
                 {/* Stacked rows rather than a wrap of pills: each row carries a
                     count and its contents, which needs the full width. The rail
                     is 256px, so "Spices & Aromatics · 5" plus five names cannot
-                    sit beside anything. */}
-                <fieldset>
-                  <legend className="eyebrow">Category</legend>
-                  <div className="mt-3 space-y-1.5">
+                    sit beside anything. Clear sits beside the Category heading
+                    so it stays reachable without scrolling the rail. */}
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <div className="flex shrink-0 items-center justify-between gap-2">
+                    <p id="product-category-label" className="eyebrow">
+                      Category
+                    </p>
+                    <button
+                      type="button"
+                      onClick={clearAll}
+                      disabled={activeCount === 0}
+                      className="flex shrink-0 items-center gap-1 font-display text-xs font-semibold text-umber transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <X size={14} aria-hidden="true" />
+                      Clear{" "}
+                      {activeCount > 0
+                        ? `${activeCount} filter${activeCount > 1 ? "s" : ""}`
+                        : "filters"}
+                    </button>
+                  </div>
+                  <div
+                    role="group"
+                    aria-labelledby="product-category-label"
+                    className="mt-1.5 flex min-h-0 flex-1 flex-col gap-1.5"
+                  >
                     {FAMILIES.map(({ value, label, count, members }) => {
                       const selected = family === value;
                       return (
@@ -229,13 +225,15 @@ const Products = () => {
                           className={pill(selected)}
                         >
                           <span className="flex items-baseline justify-between gap-2">
-                            <span className="font-display font-bold">{label}</span>
+                            <span className="truncate font-display font-bold leading-tight">
+                              {label}
+                            </span>
                             {/* "5 products" in full, not a bare "5": on its own
                                 the numeral concatenates with the label in the
                                 text layer — "Leafy Greens5" to a screen reader. */}
                             <span
                               className={cn(
-                                "shrink-0 text-xs tabular-nums",
+                                "shrink-0 text-xs tabular-nums leading-tight",
                                 selected ? "text-primary-foreground/75" : "text-umber-light"
                               )}
                             >
@@ -244,7 +242,7 @@ const Products = () => {
                           </span>
                           <span
                             className={cn(
-                              "mt-1 block text-left text-xs font-normal leading-snug",
+                              "mt-0.5 line-clamp-2 block overflow-hidden text-left text-xs font-normal leading-4",
                               selected ? "text-primary-foreground/80" : "text-umber-light"
                             )}
                           >
@@ -254,83 +252,27 @@ const Products = () => {
                       );
                     })}
                   </div>
-                </fieldset>
-
-                <button
-                  type="button"
-                  onClick={clearAll}
-                  disabled={activeCount === 0}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-caramel/60 py-2.5 font-display text-sm font-semibold text-umber transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <X size={15} aria-hidden="true" />
-                  Clear{" "}
-                  {activeCount > 0
-                    ? `${activeCount} filter${activeCount > 1 ? "s" : ""}`
-                    : "filters"}
-                </button>
+                </div>
               </div>
             </aside>
 
             <div className="min-w-0 flex-1">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowFilters(!showFilters)}
-                  aria-expanded={showFilters}
-                  className="flex items-center gap-2 rounded-full border border-caramel/60 bg-cream-50 px-4 py-2 font-display text-sm font-semibold text-umber md:hidden"
-                >
-                  <SlidersHorizontal size={15} aria-hidden="true" />
-                  Filters
-                  {activeCount > 0 && (
-                    <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
-                      {activeCount}
-                    </span>
-                  )}
-                </button>
-
-                {/* aria-live so a screen-reader user hears the count change when
-                    they press a filter — otherwise the grid updates silently. */}
-                <p aria-live="polite" className="text-sm text-umber-light">
-                  Showing{" "}
-                  <span className="font-semibold text-umber">{filtered.length}</span> of{" "}
-                  {productData.length} products
-                </p>
-
-                <div className="flex items-center gap-2">
-                  <label htmlFor="sort" className="eyebrow">
-                    Sort
-                  </label>
-                  {/* A native <select>: it gets the platform's own picker on
-                      mobile, which beats a custom dropdown at this size. */}
-                  <div className="relative">
-                    <select
-                      id="sort"
-                      value={sort}
-                      onChange={(e) => setSort(e.target.value as SortOption)}
-                      className="appearance-none rounded-full border border-caramel/60 bg-cream-50 py-2 pl-9 pr-4 font-display text-sm font-semibold text-umber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {(Object.keys(SORT_LABELS) as SortOption[]).map((key) => (
-                        <option key={key} value={key}>
-                          {SORT_LABELS[key]}
-                        </option>
-                      ))}
-                    </select>
-                    {sort === "za" ? (
-                      <ArrowDownAZ
-                        size={15}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-bronze-metallic"
-                      />
-                    ) : (
-                      <ArrowUpAZ
-                        size={15}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-bronze-metallic"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
+              {/* Mobile-only filter toggle. Count and Sort used to sit in this
+                  toolbar; both are gone so the section headings lead the grid. */}
+              <button
+                type="button"
+                onClick={() => setShowFilters(!showFilters)}
+                aria-expanded={showFilters}
+                className="mb-7 flex items-center gap-2 rounded-full border border-caramel/60 bg-cream-50 px-4 py-2 font-display text-sm font-semibold text-umber md:hidden"
+              >
+                <SlidersHorizontal size={15} aria-hidden="true" />
+                Filters
+                {activeCount > 0 && (
+                  <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
+                    {activeCount}
+                  </span>
+                )}
+              </button>
 
               {filtered.length > 0 ? (
                 <div className="space-y-14">
