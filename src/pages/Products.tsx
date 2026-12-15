@@ -161,7 +161,7 @@ const Products = () => {
    */
   const pill = (selected: boolean) =>
     cn(
-      "block w-full rounded-2xl border px-4 py-2.5 text-left text-sm transition-colors",
+      "block w-full rounded-2xl border px-3 py-2.5 text-left text-sm transition-colors",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       selected
         ? "border-primary bg-primary text-primary-foreground"
@@ -177,30 +177,7 @@ const Products = () => {
         <section className="relative overflow-x-clip bg-cream-100">
           <div className="pointer-events-none absolute -right-8 -top-10 h-56 w-40 text-sku-moringa/15 md:h-72 md:w-52">
             <LeafMotif animate />
-          </div>
-
-          <div className="container relative z-10 mx-auto px-5 py-16 md:px-8 md:py-20">
-            <Reveal>
-              <p className="eyebrow mb-4">The Shelf</p>
-              <h1 className="heading-xl max-w-3xl">
-                Thirty harvests, kept.
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <p className="paragraph mt-7 max-w-2xl">
-                Every one of these was grown near Gudivada, dehydrated by the sun the
-                same week it was cut, and sealed the same day it was milled. Pick
-                what your kitchen actually runs out of.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <div className="mt-8">
-                <CatalogueLink variant="quiet" label="Browse the full catalogue (PDF)" />
-              </div>
-            </Reveal>
-          </div>
+          </div>  
         </section>
 
         {/* ── Filters + grid ── */}
@@ -215,7 +192,7 @@ const Products = () => {
                 showFilters ? "block" : "hidden"
               )}
             >
-              <div className="space-y-7 rounded-3xl border border-caramel/40 bg-cream-50 p-6 shadow-warm">
+              <div className="space-y-7 rounded-3xl border border-caramel/40 bg-cream-50 px-3 py-5 shadow-warm md:px-4 md:py-6">
                 <div>
                   <label htmlFor="product-search" className="eyebrow">
                     Search
@@ -422,6 +399,29 @@ const Products = () => {
             </div>
           </div>
         </div>
+
+        <div className="container relative z-10 mx-auto px-5 py-16 md:px-8 md:py-20">
+          <Reveal>
+            <p className="eyebrow mb-4">The Shelf</p>
+            <h1 className="heading-xl max-w-3xl">
+              Thirty harvests, kept.
+            </h1>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <p className="paragraph mt-7 max-w-2xl">
+              Every one of these was grown near Gudivada, dehydrated by the sun the
+              same week it was cut, and sealed the same day it was milled. Pick
+              what your kitchen actually runs out of.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <div className="mt-8">
+              <CatalogueLink variant="quiet" label="Browse the full catalogue (PDF)" />
+            </div>
+          </Reveal>
+        </div>  
       </main>
 
       <Footer />
