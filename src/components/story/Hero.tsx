@@ -121,7 +121,7 @@ const Hero = () => {
             away — just the harvest, kept.
           </p>
 
-          <ChapterCTA lead="products" productsLabel="See our products" onDark />
+          <ChapterCTA lead="products" productsLabel="Shop Products" onDark />
 
           <p className="mt-12 flex items-center gap-2.5 text-sm font-semibold text-cream/80">
             <ArrowDown size={16} aria-hidden="true" className="animate-bounce" />

@@ -60,7 +60,7 @@ const GROUPS: Group[] = [
     family: ["wellnessTea"],
     name: "Wellness tea bags",
     narration:
-      "Blended teas for the morning cup or evening wind-down — one spoon into hot water.",
+      "Blended teas for the morning cup or evening wind-down — one tea bag into hot water.",
   },
   {
     family: ["spice"],

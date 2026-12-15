@@ -50,7 +50,7 @@ const About = () => (
           <Sun />
         </div>
 
-        <div className="container relative z-10 mx-auto px-5 py-20 md:px-8 md:py-28">
+        <div className="container relative z-10 mx-auto px-5 pb-16 pt-10 md:px-8 md:pb-20 md:pt-12">
           <Reveal>
             <p className="eyebrow mb-5">Our story</p>
             <h1 className="heading-xl max-w-3xl">

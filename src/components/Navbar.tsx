@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/products" },
+  { label: "Shop", href: "/products" },
   { label: "Our Story", href: "/about" },
   { label: "The Sun", href: "/solar-advantage" },
   { label: "Contact", href: "/contact" },
